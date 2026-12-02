@@ -15,7 +15,7 @@ const WebConfig = () => {
       <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 border border-gray-200">
         <h2 className="text-lg sm:text-xl font-semibold mb-3 text-gray-800">Web Testing</h2>
         <p className="text-gray-600 mb-4 text-sm sm:text-base">
-          Web testing allows users to easily use QA-Agent right from the browser. Simply head over to the <span className="text-blue-600 hover:underline cursor-pointer" onClick={() => window.location.href = "/updates"}>Updates</span> tab and set the URL, API-key and goal and get testing.
+          QA Agent has been retired and browser-based web testing is no longer available. To try out e2e tests, head over to <a className="text-blue-600 hover:underline" href="https://understudy.jeffawe.dev/" target="_blank" rel="noopener noreferrer">Understudy</a>.
         </p>
         <p className="text-gray-600 text-sm sm:text-base">
           You can also fill in Key-Value pairs for custom information you want the system to use or know (use the existing Data Items block below).

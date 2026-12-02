@@ -4,10 +4,12 @@ import problemStatementImage from '../assets/qa-agent-image.png';
 import beforeImage from '../assets/before.png';
 import afterImage from '../assets/after.png';
 import { useNavigate } from 'react-router-dom';
+import RetiredModal from './RetiredModal';
 
 const LandingPage: React.FC = () => {
   const [titleVisible, setTitleVisible] = useState(false);
   const [contentVisible, setContentVisible] = useState(false);
+  const [retiredModalOpen, setRetiredModalOpen] = useState(false);
 
   const navigate = useNavigate();
 
@@ -100,7 +102,7 @@ const LandingPage: React.FC = () => {
               Automated Visual & API Testing Without Writing Test Scripts
             </p>
             <button className="bg-teal-400 hover:bg-teal-500 text-blue-900 font-bold py-4 px-8 rounded-lg transition-all duration-200 transform hover:scale-105 flex items-center gap-2 mx-auto mb-4"
-              onClick={() => navigate("/updates")}>
+              onClick={() => setRetiredModalOpen(true)}>
               Start Testing
               <ArrowRight className="w-5 h-5" />
             </button>
@@ -121,7 +123,7 @@ const LandingPage: React.FC = () => {
                 You need faster feedback on your website's visual health and API stability, without the overhead of maintaining complex test suites.
               </p>
               <button className="bg-teal-400 hover:bg-teal-500 text-blue-900 font-bold py-3 px-6 rounded-lg transition-all duration-200"
-                onClick={() => navigate('/updates')}>
+                onClick={() => setRetiredModalOpen(true)}>
                 Automate Your Testing
               </button>
             </div>
@@ -211,7 +213,7 @@ const LandingPage: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="bg-teal-400 hover:bg-teal-500 text-blue-900 font-bold py-4 px-8 rounded-lg transition-all duration-200 transform hover:scale-105"
-              onClick={() => navigate('/updates')}>
+              onClick={() => setRetiredModalOpen(true)}>
               Get Started Now
             </button>
             <button className="bg-white hover:bg-gray-100 text-blue-900 font-bold py-4 px-8 rounded-lg transition-all duration-200"
@@ -250,6 +252,7 @@ const LandingPage: React.FC = () => {
           </p>
         </div>
       </section>
+      {retiredModalOpen && <RetiredModal onClose={() => setRetiredModalOpen(false)} />}
     </div>
   );
 };

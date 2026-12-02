@@ -1,7 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Navigate } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
-import UpdatesPage from './pages/UpdatesPage';
 import { Analytics } from "@vercel/analytics/react";
 import TestingPage from './pages/docs/content/TestingPage';
 import TestingGuide from './pages/TestingGuide';
@@ -32,7 +31,6 @@ const App: React.FC = () => {
               <nav className="flex justify-center sm:justify-end space-x-4">
                 <Link to="/" className="hover:text-teal-300">Home</Link>
                 <Link to="/docs" className="hover:text-teal-300">Docs</Link>
-                <Link to="/updates" className="hover:text-teal-300">Updates</Link>
               </nav>
             </div>
           </div>
@@ -43,7 +41,7 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/testing" element={<TestingPage />} />
-            <Route path="/updates" element={<UpdatesPage />} />
+            <Route path="/updates" element={<Navigate to="/" replace />} />
             <Route path="/test" element={<TestingGuide />} />
             <Route path="/docs" element={<DocsPage />} />
             <Route path="/docs/*" element={<DocsPage />} />
